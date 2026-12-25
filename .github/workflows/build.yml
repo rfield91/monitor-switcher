@@ -1,0 +1,24 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build and test
+        shell: pwsh
+        run: ./build.ps1 -Test -SkipHardware
+      - uses: actions/upload-artifact@v7
+        with:
+          name: MonitorSwitcher
+          path: dist/MonitorSwitcher.exe
+          if-no-files-found: error

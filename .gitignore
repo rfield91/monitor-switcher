@@ -1,0 +1,6 @@
+# Build output
+/dist/
+
+# Per-user settings, which describe someone's monitors
+MonitorSwitcher.json
+MonitorSwitcher.json.bad

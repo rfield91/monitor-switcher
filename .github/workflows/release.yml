@@ -1,0 +1,28 @@
+# Push a tag such as v1.0.0 to publish a release with the .exe attached.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build and test
+        shell: pwsh
+        run: ./build.ps1 -Test -SkipHardware -Version $env:GITHUB_REF_NAME.Substring(1)
+      - name: Publish release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $hash = (Get-FileHash dist/MonitorSwitcher.exe -Algorithm SHA256).Hash.ToLower()
+          Set-Content dist/MonitorSwitcher.exe.sha256 "$hash  MonitorSwitcher.exe"
+          gh release create $env:GITHUB_REF_NAME dist/MonitorSwitcher.exe dist/MonitorSwitcher.exe.sha256 --verify-tag --generate-notes --title "Monitor Switcher $env:GITHUB_REF_NAME"
+          exit $LASTEXITCODE
