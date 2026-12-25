@@ -2,6 +2,8 @@
 
 A small Windows 11 tray app for switching between groups of monitors, such as a work desk and a sim rig.
 
+[![Download the latest release](https://img.shields.io/github/v/release/rfield91/monitor-switcher?style=for-the-badge&label=Download&color=0078D7)](https://github.com/rfield91/monitor-switcher/releases/latest/download/MonitorSwitcher.exe)
+
 It is a single portable `.exe` with no installer. It uses the .NET Framework that comes with Windows 11, so there is nothing else to download.
 
 ## Using it
