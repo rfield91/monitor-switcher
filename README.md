@@ -55,3 +55,7 @@ Every push to `main` is built and tested by GitHub Actions. To publish a release
 git tag v1.0.0
 git push origin v1.0.0
 ```
+
+## License
+
+[MIT](LICENSE)
